@@ -551,11 +551,11 @@ class AccountAPI(FlaskView):
                       summary: A list of account history events
                       value:
                         - event: 'User test user deleted'
-                          event_datetime: '2021-01-01T00:00:00'
-                          active_user_id: 1
+                          event-datetime: '2021-01-01T00:00:00'
+                          active-user: 1
                         - event: 'Account name changed to "New Corp"'
-                          event_datetime: '2021-01-02T10:30:00'
-                          active_user_id: 5
+                          event-datetime: '2021-01-02T10:30:00'
+                          active-user: 5
             400:
               description: INVALID_REQUEST, REQUIRED_INFO_MISSING, or UNEXPECTED_PARAMS
             401:
@@ -569,7 +569,13 @@ class AccountAPI(FlaskView):
         """
         audit_logs = get_audit_log_records(account)
         audit_logs = [
-            {k: getattr(log, k) for k in ("event", "event_datetime", "active_user_id")}
+            {
+                "event": log.event,
+                "event-datetime": log.event_datetime,  
+                "active-user": log.active_user_id,  
+                "event_datetime": log.event_datetime,  
+                "active_user_id": log.active_user_id,  
+            }
             for log in audit_logs
         ]
         return audit_logs, 200

@@ -33,10 +33,10 @@ def test_audit_log_shows_events_and_users_as_text(assert_js, datatables_paths):
         const userName = {json.dumps(MALICIOUS_USER)};
         $.ajax = (options) => options.success({{
             data: [{{
-                event_datetime: "2026-11-17T10:00:00+00:00",
+                event-datetime: "2026-11-17T10:00:00+00:00",
                 event: event,
                 active_user_name: userName,
-                active_user_id: 7,
+                active-user: 7,
             }}],
             "num-records": 1,
             "filtered-records": 1,

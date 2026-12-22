@@ -399,7 +399,7 @@ class AssetAuditLogPaginationSchema(PaginationSchema):
     sort_by = fields.Str(
         data_key="sort-by",
         required=False,
-        validate=validate.OneOf(["event_datetime"]),
+        validate=validate.OneOf(["event_datetime", "event-datetime"]),
     )
 
 
@@ -1570,7 +1570,7 @@ class AssetAPI(FlaskView):
                         value:
                           data:
                             - event: Asset test asset deleted
-                              event_datetime: "2021-01-01T00:00:00"
+                              event-datetime: "2021-01-01T00:00:00"
                               active_user_name: 'Test user'
                           num_records: 1,
                           filtered_records: 1
@@ -1601,7 +1601,7 @@ class AssetAPI(FlaskView):
             )
 
         if sort_by is not None and sort_dir is not None:
-            valid_sort_columns = {"event_datetime": AssetAuditLog.event_datetime}
+            valid_sort_columns = {"event-datetime": AssetAuditLog.event_datetime, "event_datetime": AssetAuditLog.event_datetime}
 
             query = query.order_by(
                 valid_sort_columns[sort_by].asc()
@@ -1623,6 +1623,8 @@ class AssetAPI(FlaskView):
                 "event_datetime": audit_log.event_datetime.isoformat(),
                 "active_user_name": audit_log.active_user_name,
                 "active_user_id": audit_log.active_user_id,
+                "event-datetime": audit_log.event_datetime.isoformat(),
+                "active-user": audit_log.active_user_id
             }
             for audit_log in select_pagination.items
         ]

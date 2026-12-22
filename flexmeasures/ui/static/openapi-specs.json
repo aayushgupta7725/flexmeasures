@@ -2309,12 +2309,12 @@
                         "type": "string",
                         "description": "Description of the action or event that occurred."
                       },
-                      "event_datetime": {
+                      "event-datetime": {
                         "type": "string",
                         "format": "date-time",
                         "description": "Timestamp when the event occurred."
                       },
-                      "active_user_id": {
+                      "active-user": {
                         "type": "integer",
                         "description": "The ID of the user who performed the action."
                       }
@@ -2327,13 +2327,13 @@
                     "value": [
                       {
                         "event": "User test user deleted",
-                        "event_datetime": "2021-01-01T00:00:00",
-                        "active_user_id": 1
+                        "event-datetime": "2021-01-01T00:00:00",
+                        "active-user": 1
                       },
                       {
                         "event": "Account name changed to \"New Corp\"",
-                        "event_datetime": "2021-01-02T10:30:00",
-                        "active_user_id": 5
+                        "event-datetime": "2021-01-02T10:30:00",
+                        "active-user": 5
                       }
                     ]
                   }
@@ -2800,6 +2800,7 @@
               "enum": [
                 "username",
                 "email",
+                "event-datetime",
                 "event_datetime",
                 "lastLogin",
                 "lastSeen"
@@ -2837,7 +2838,7 @@
                       "data": [
                         {
                           "event": "User test user deleted",
-                          "event_datetime": "2021-01-01T00:00:00",
+                          "event-datetime": "2021-01-01T00:00:00",
                           "active_user_name": "Test user"
                         }
                       ],
@@ -3487,6 +3488,7 @@
             "schema": {
               "type": "string",
               "enum": [
+                "event-datetime",
                 "event_datetime"
               ]
             },
@@ -3520,7 +3522,7 @@
                         "data": [
                           {
                             "event": "Asset test asset deleted",
-                            "event_datetime": "2021-01-01T00:00:00",
+                            "event-datetime": "2021-01-01T00:00:00",
                             "active_user_name": "Test user"
                           }
                         ],

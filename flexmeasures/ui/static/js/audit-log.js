@@ -13,13 +13,13 @@
  * @returns {object} - The row, with the event time as HTML and the other cells as plain text.
  */
 export function auditLogRow(element) {
-  const naturalDateTime = new Date(element["event_datetime"]);
+  const naturalDateTime = new Date(element["event-datetime"]);
   const naturalDate = naturalDateTime.toLocaleDateString(undefined, { day: "2-digit", month: "short" });
   return {
     // Built from a parsed date only, so it holds no text from the API response.
     event_datetime: `<span title="${naturalDateTime}">${naturalDate}</span>`,
     event: element["event"],
-    acting_user_name: `${element["active_user_name"]} (Id: ${element["active_user_id"]})`,
+    acting_user_name: `${element["active_user_name"]} (Id: ${element["active-user"]})`,
   };
 }
 

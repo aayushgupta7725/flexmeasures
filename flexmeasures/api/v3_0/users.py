@@ -74,7 +74,7 @@ class UserAuditlogSchema(PaginationSchema):
         data_key="sort-by",
         required=False,
         validate=validate.OneOf(
-            ["username", "email", "event_datetime", "lastLogin", "lastSeen"]
+            ["username", "email", "event-datetime", "event_datetime", "lastLogin", "lastSeen"]
         ),
     )
 
@@ -658,7 +658,7 @@ class UserAPI(FlaskView):
                       value:
                         data:
                           - event: 'User test user deleted'
-                            event_datetime: '2021-01-01T00:00:00'
+                            event-datetime: '2021-01-01T00:00:00'
                             active_user_name: 'Test user'
                         num-records: 1
                         filtered-records: 1
@@ -689,7 +689,10 @@ class UserAPI(FlaskView):
             )
 
         if sort_by is not None and sort_dir is not None:
-            valid_sort_columns = {"event_datetime": AuditLog.event_datetime}
+            valid_sort_columns = {
+              "event-datetime": AuditLog.event_datetime,
+              "event_datetime": AuditLog.event_datetime,
+            }
 
             query = query.order_by(
                 valid_sort_columns[sort_by].asc()
@@ -703,9 +706,11 @@ class UserAPI(FlaskView):
             response = [
                 {
                     "event": audit_log.event,
+                    "event-datetime": audit_log.event_datetime.isoformat(),
                     "event_datetime": audit_log.event_datetime.isoformat(),
                     "active_user_name": audit_log.active_user_name,
                     "active_user_id": audit_log.active_user_id,
+                    "active-user": audit_log.active_user_id
                 }
                 for audit_log in audit_logs
             ]
@@ -721,9 +726,11 @@ class UserAPI(FlaskView):
             audit_logs_response = [
                 {
                     "event": audit_log.event,
+                    "event-datetime": audit_log.event_datetime.isoformat(),
                     "event_datetime": audit_log.event_datetime.isoformat(),
                     "active_user_name": audit_log.active_user_name,
                     "active_user_id": audit_log.active_user_id,
+                    "active-user": audit_log.active_user_id
                 }
                 for audit_log in select_pagination.items
             ]

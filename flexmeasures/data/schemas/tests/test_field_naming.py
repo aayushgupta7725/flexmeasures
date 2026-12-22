@@ -30,7 +30,6 @@ KNOWN_SNAKE_CASE_WIRE_NAMES = frozenset(
     {
         "account_id",
         "account_roles",
-        "active_user_id",
         "all_accessible",
         "auth_token",
         "user_id",
@@ -46,7 +45,6 @@ KNOWN_SNAKE_CASE_WIRE_NAMES = frozenset(
         "enqueued_at",
         "end_time",
         "entity_address",
-        "event_datetime",
         "event_end_time",
         "event_ends_before",
         "event_resolution",
